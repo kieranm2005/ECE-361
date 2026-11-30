@@ -1,0 +1,1 @@
+AI was used to write the comments in ht.h, to create the Makefile, to format the README, and to write the entirety of test_ht.c.
