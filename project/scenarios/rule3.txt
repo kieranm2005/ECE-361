@@ -1,0 +1,10 @@
+# rule3: 60 ticks in CRITICAL -> FAILOVER; ACK required to leave
+start 1791273600
+# tick temp   rh    switches
+0      34.0   50.0  0x0
+58     34.0   50.0  0x0
+59     34.0   50.0  0x0
+60     34.0   50.0  0x0
+80     24.0   50.0  0x0
+81     24.0   50.0  0x1
+82     24.0   50.0  0x1

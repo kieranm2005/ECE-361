@@ -1,34 +1,27 @@
 /*
  * sensor.h: ECE 361, Fall 2026, project 19 server room cooling
  *
- * Sensor module. Responsible for reading the AHT20 temperature and humidity
- * registers on the iom361 board, converting the raw 20-bit values with the
- * AHT20 formulas, and rounding each reading to 0.1 C and 0.1 %RH so that a
- * scenario that sets 91.0 reads 91.0.
- *
- * Owns the input side of the device: it turns the hardware registers into
- * reading_t values for the rest of the program. It does not decide anything,
- * drive any output, or print. The switch register is read by main.c and
- * handed to fsm.c; sensor.c does not read it.
+ * reading_t and sensor_read, matching the HW6 artifact: a reading carries a
+ * timestamp t, temp_c in C, and rh_pct in %RH, each rounded to 0.1.
  */
 #ifndef SENSOR_H
 #define SENSOR_H
 
+#include <stdint.h>
 #include <time.h>
 
-/*
- * reading_t: one sample from the AHT20, timestamped.
- *
- *   when  -- the tick's timestamp, as a time_t
- *   temp  -- temperature in degrees C, rounded to 0.1
- *   rh    -- relative humidity in %RH, rounded to 0.1
- */
 typedef struct {
-    time_t when;
-    float  temp;
-    float  rh;
+    time_t t;        /* timestamp of the reading, as a time_t */
+    float  temp_c;   /* temperature in degrees C, rounded to 0.1 */
+    float  rh_pct;   /* relative humidity in %RH, rounded to 0.1 */
 } reading_t;
 
-/* Interface to be added in HW 3: sensor_read, and the conversion helpers. */
+/*
+ * sensor_read: reads TEMP_REG and HUMID_REG, converts with the AHT20
+ * formulas, rounds to 0.1, stores the results with timestamp now in *r.
+ * Returns 0 on success, or the iom361 return code on a failed read; on
+ * failure *r is unchanged.
+ */
+int sensor_read(uint32_t *base, time_t now, reading_t *r);
 
 #endif /* SENSOR_H */

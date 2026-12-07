@@ -1,1 +1,1 @@
-AI was used to generate commit messages, the makefile, the tables in SPEC.md, and stubs in headers.
+AI was used to generate the Makefile, all tests, all scenarios and expected outputs, and regress.sh. It was also used to standardize comment style through the project, note design decisions related to course topics, and note design decisions listed in the SPEC.md, as well as to format SPEC.md and AI_USAGE.md.

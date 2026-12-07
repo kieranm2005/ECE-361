@@ -1,0 +1,4 @@
+# wraparound: 70 ticks; the aux buffer wraps at tick 60
+start 1791273600
+0   24.0  45.0  0x0
+69  24.0  45.0  0x0

@@ -1,0 +1,17 @@
+# thresholds: exact boundaries and just-inside/just-outside cases
+start 1791273600
+# tick temp   rh    switches
+0      26.9   50.0  0x0
+1      27.0   50.0  0x0
+2      31.0   50.0  0x0
+3      31.9   50.0  0x0
+4      32.0   50.0  0x0
+5      31.9   50.0  0x0
+6      30.9   50.0  0x0
+7      27.0   50.0  0x0
+8      25.9   50.0  0x0
+9      20.0   20.0  0x0
+10     20.0   80.0  0x0
+11     20.0   19.9  0x0
+12     20.0   80.1  0x0
+13     20.0   80.0  0x0

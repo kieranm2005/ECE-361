@@ -1,0 +1,10 @@
+# midnight: start at 23:59:40 UTC, cross midnight
+start 1791331180
+# tick temp   rh    switches
+0      22.0   50.0  0x0
+9      22.0   50.0  0x0
+10     22.0   50.0  0x0
+19     22.0   50.0  0x0
+20     22.0   50.0  0x0
+21     22.0   50.0  0x0
+22     22.0   50.0  0x0

@@ -1,0 +1,14 @@
+2026-10-06 08:00:00 state=NORMAL temp=26.9 rh=50.0 leds=0x0 status=0x00000000
+2026-10-06 08:00:01 state=ELEVATED temp=27.0 rh=50.0 leds=0x1 status=0x00000005
+2026-10-06 08:00:02 state=ELEVATED temp=31.0 rh=50.0 leds=0x1 status=0x00000005
+2026-10-06 08:00:03 state=ELEVATED temp=31.9 rh=50.0 leds=0x1 status=0x00000005
+2026-10-06 08:00:04 state=CRITICAL temp=32.0 rh=50.0 leds=0x2 status=0x0000000a
+2026-10-06 08:00:05 state=ELEVATED temp=31.9 rh=50.0 leds=0x1 status=0x00000005
+2026-10-06 08:00:06 state=ELEVATED temp=30.9 rh=50.0 leds=0x1 status=0x00000005
+2026-10-06 08:00:07 state=ELEVATED temp=27.0 rh=50.0 leds=0x1 status=0x00000005
+2026-10-06 08:00:08 state=NORMAL temp=25.9 rh=50.0 leds=0x0 status=0x00000000
+2026-10-06 08:00:09 state=NORMAL temp=20.0 rh=20.0 leds=0x0 status=0x00000000
+2026-10-06 08:00:10 state=NORMAL temp=20.0 rh=80.0 leds=0x0 status=0x00000000
+2026-10-06 08:00:11 state=ELEVATED temp=20.0 rh=19.9 leds=0x1 status=0x00000005
+2026-10-06 08:00:12 state=ELEVATED temp=20.0 rh=80.1 leds=0x1 status=0x00000005
+2026-10-06 08:00:13 state=NORMAL temp=20.0 rh=80.0 leds=0x0 status=0x00000000
