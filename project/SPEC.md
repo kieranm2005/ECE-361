@@ -154,3 +154,31 @@ The strongest problem with the given states is FAILOVER. It conflates two condit
 Splitting it into REQUESTING and WAITING_FOR_ACK would make the semantics explicit at the cost of a fifth state. A smaller problem is ELEVATED, which fires on temperature or humidity and exits only when both clear (D5). A room that is briefly warm-but-dry and briefly humid-but-cool moves through ELEVATED for two different reasons with the same LED, so the trace cannot tell the two apart without the temp and rh columns. CRITICAL is purely temperature-driven; a 99 %RH cool room never escalates beyond ELEVATED, even though condensation is a real risk. That is defensible for a "cooling" device but should be documented. 
 
 What the given states do well: they keep the output side simple (three LEDs plus a state-colored RGB) and they give the report a clean enumeration. If I had another state I would split FAILOVER; otherwise I would keep the four.
+
+## 13. Circular buffer vs an unrolled linked list
+
+The recent-history buffer (`aux.c`) is a fixed array of `AUX_CAPACITY = 60`
+readings with a head index and a count: `aux_add` writes at
+`(head + 1) % 60`, advances `head`, and overwrites the oldest reading once
+the buffer is full. An unrolled linked list with the same 60-reading budget
+stores them in a few small nodes, each holding k readings plus a next
+pointer, and a pointer to the tail (oldest) node. The trade is between
+per-operation cost and per-record overhead. In the circular buffer,
+`aux_add` is O(1) (one modulo, one store), `aux_get(i)` is O(1) (one
+index subtraction plus a modulo), `aux_count` and `aux_is_full` are O(1),
+and memory overhead is one `head`, one `count`, and a fixed array of 60
+`reading_t` — a single `malloc`, no per-record pointer. In the unrolled
+list, `aux_add` is O(1) at the tail when the tail node has room, and O(1)
+amortized when it does not (allocate a new node, splice it after the tail,
+advance the tail pointer); `aux_get(i)` is O(i/k) — up to 60/k nodes must
+be walked, so a 60-reading list with k = 8 is 8 nodes, up to 8 walks; and
+memory overhead is one next pointer plus one count per node plus the node
+allocation bookkeeping — 8 pointers plus 8 counts for 60 readings, more
+bytes per record than the circular buffer. For a device that inserts one
+reading per tick and reads the buffer only when the report runs, the
+circular buffer's O(1) add and O(1) index are the right trade: the
+per-record pointer overhead of the unrolled list buys nothing here, because
+the buffer never grows past 60 and the only access pattern is "the i-th
+newest." The unrolled list would be the better choice if the buffer had to
+grow to thousands of readings and be walked in insertion order with cache
+locality in mind; that is not the access pattern this device has.
