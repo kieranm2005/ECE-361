@@ -77,7 +77,23 @@ Priority in `fsm_event_from`: ACK_AND_COOL > TEMP_CRITICAL > TEMP_ELEVATED > RH_
 
 ## 5. State diagram
 
-come back to this
+stateDiagram-v2
+    [*] --> NORMAL
+
+    NORMAL --> NORMAL : TEMP_OK<br/>TEMP_COOLED<br/>RH_OK<br/>CRITICAL_60<br/>ACK_AND_COOL
+    NORMAL --> ELEVATED : TEMP_ELEVATED<br/>RH_OUT
+    NORMAL --> CRITICAL : TEMP_CRITICAL
+
+    ELEVATED --> ELEVATED : TEMP_OK<br/>TEMP_ELEVATED<br/>RH_OK<br/>RH_OUT<br/>CRITICAL_60<br/>ACK_AND_COOL
+    ELEVATED --> NORMAL : TEMP_COOLED
+    ELEVATED --> CRITICAL : TEMP_CRITICAL
+
+    CRITICAL --> CRITICAL : TEMP_CRITICAL<br/>RH_OK<br/>RH_OUT<br/>ACK_AND_COOL
+    CRITICAL --> ELEVATED : TEMP_ELEVATED<br/>TEMP_COOLED<br/>TEMP_OK
+    CRITICAL --> FAILOVER : CRITICAL_60
+
+    FAILOVER --> FAILOVER : TEMP_OK<br/>TEMP_ELEVATED<br/>TEMP_CRITICAL<br/>TEMP_COOLED<br/>RH_OK<br/>RH_OUT<br/>CRITICAL_60
+    FAILOVER --> NORMAL : ACK_AND_COOL
 
 ## 6. Silent-rule decisions
 
@@ -149,9 +165,9 @@ Records would carry wrapped timestamps; `report_first_last` compares `time_t` va
 
 ## 12. A critique of the states
 
-The strongest problem with the given states is FAILOVER. It conflates two conditions — "backup cooling has been requested" and "the request has been acknowledged" — into one state, and the entry and exit rules make it possible to enter FAILOVER and be acknowledged within the same tick, in which case the state is invisible in the trace.
+The strongest problem with the given states is FAILOVER. It conflates two conditions — "backup cooling has been requested" and "the request has been acknowledged" — into one state, and the entry and exit rules make it possible to enter FAILOVER and be acknowledged within the same tick, in which case the state is invisible in the trace. Splitting it into REQUESTING and WAITING_FOR_ACK would make the semantics explicit at the cost of a fifth state.
 
-Splitting it into REQUESTING and WAITING_FOR_ACK would make the semantics explicit at the cost of a fifth state. A smaller problem is ELEVATED, which fires on temperature or humidity and exits only when both clear (D5). A room that is briefly warm-but-dry and briefly humid-but-cool moves through ELEVATED for two different reasons with the same LED, so the trace cannot tell the two apart without the temp and rh columns. CRITICAL is purely temperature-driven; a 99 %RH cool room never escalates beyond ELEVATED, even though condensation is a real risk. That is defensible for a "cooling" device but should be documented. 
+A smaller problem is ELEVATED, which fires on temperature or humidity and exits only when both clear (D5). A room that is briefly warm-but-dry and briefly humid-but-cool moves through ELEVATED for two different reasons with the same LED, so the trace cannot tell the two apart without the temp and rh columns. CRITICAL is purely temperature-driven; a 99 %RH cool room never escalates beyond ELEVATED, even though condensation is a real risk. That is defensible for a "cooling" device but should be documented. 
 
 What the given states do well: they keep the output side simple (three LEDs plus a state-colored RGB) and they give the report a clean enumeration. If I had another state I would split FAILOVER; otherwise I would keep the four.
 
